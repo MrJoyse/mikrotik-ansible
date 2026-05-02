@@ -1,0 +1,14 @@
+# Ansible temporary files
+*.retry
+*.tmp
+*.bak
+*.swp
+__pycache__/
+
+# Sensitive variables 
+secrets.yml
+*.vault
+
+# OS junk
+.DS_Store
+Thumbs.db
