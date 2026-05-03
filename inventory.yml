@@ -1,0 +1,11 @@
+all:
+  hosts:
+    mikrotik-home:
+      ansible_host: 192.168.2.1       # IP после первичной настройки, можно временно сменить
+      ansible_user: admin
+      ansible_password: ""            # если пароля нет, оставьте пустым
+      ansible_connection: network_cli
+      ansible_network_os: community.routeros.routeros
+      # Если нужно подключаться по MAC до назначения IP:
+      # ansible_host: 2C:C8:1B:E3:C2:8D
+      # ansible_network_cli_ssh_type: libssh

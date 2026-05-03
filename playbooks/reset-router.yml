@@ -1,0 +1,13 @@
+# playbooks/reset-router.yml
+- name: Hard reset MikroTik to no-defaults
+  hosts: mikrotik-home
+  gather_facts: no
+  collections:
+    - community.routeros
+  tasks:
+    - name: Perform reset
+      community.routeros.command:
+        commands:
+          - /system reset-configuration no-defaults=yes skip-backup=yes
+      register: reset
+    - debug: msg="Router is resetting. Wait 60 seconds and reconnect via MAC."
