@@ -1,0 +1,17 @@
+---
+- name: Test community.routeros collection
+  hosts: mikrotik-home
+  gather_facts: no
+  collections:
+    - community.routeros
+
+  tasks:
+    - name: Get system identity
+      community.routeros.command:
+        commands:
+          - /system identity print
+      register: result
+
+    - name: Show output
+      ansible.builtin.debug:
+        var: result.stdout_lines
